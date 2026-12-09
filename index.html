@@ -23,13 +23,19 @@
         input[type=number] {
             -moz-appearance: textfield;
         }
-        /* Responsive 10-column grid on >= 768px, 2-column on mobile */
+        /* Responsive 10-column grid on >= 1024px for compact cards and small clean thumbnails */
         .catalog-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 10px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
         }
-        @media (min-width: 768px) {
+        @media (min-width: 640px) and (max-width: 1023px) {
+            .catalog-grid {
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+                gap: 8px;
+            }
+        }
+        @media (min-width: 1024px) {
             .catalog-grid {
                 grid-template-columns: repeat(10, minmax(0, 1fr));
                 gap: 6px;
@@ -59,103 +65,117 @@
             <div class="flex items-center gap-2.5">
                 <span class="w-9 h-9 rounded-xl bg-blue-600 text-white font-bold flex items-center justify-center text-sm shadow-2xs">TK</span>
                 <div>
-                    <h1 class="font-bold text-slate-900 text-sm sm:text-base leading-tight">THE KING (RATH SINA)</h1>
-                    <p class="text-[11px] text-slate-500">បញ្ជីទំនិញ និងគ្រប់គ្រងស្តុក</p>
+                    <h1 class="font-bold text-slate-900 text-sm sm:text-base leading-tight">ប្រព័ន្ធកម្មង់ឥវ៉ាន់ (Order Tool)</h1>
+                    <div class="flex items-center gap-2">
+                        <p class="text-[11px] text-slate-500">បញ្ជីទំនិញ និងគ្រប់គ្រងស្តុក</p>
+                        <span id="cloudSyncBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                            <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+                            <span>កំពុងភ្ជាប់ Cloud...</span>
+                        </span>
+                    </div>
                 </div>
             </div>
 
-            <div class="flex items-center gap-2 flex-wrap">
-                <button type="button" id="adminToggleBtn" onclick="handleAdminToggleClick()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold text-amber-800 bg-amber-50 hover:bg-amber-100 rounded-xl border border-amber-300 transition">
+            <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                <button type="button" id="adminToggleBtn" onclick="handleAdminToggleClick()"
+                    class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold text-amber-800 bg-amber-50 hover:bg-amber-100 rounded-xl border border-amber-300 transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                     </svg>
                     <span id="adminToggleLabel">Admin ចូលគ្រប់គ្រង</span>
                 </button>
 
-                <button type="button" id="openStockManagerBtn" onclick="openStockModal()" class="admin-only-control hidden inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-xs transition">
+                <button type="button" onclick="openStockModal()" class="admin-only-control hidden inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold text-indigo-800 bg-indigo-50 hover:bg-indigo-100 rounded-xl border border-indigo-200 transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
                     </svg>
-                    <span>គ្រប់គ្រង Stock In/Out</span>
+                    <span>Stock In/Out</span>
                 </button>
 
-                <button type="button" id="openAdsManagerBtn" onclick="openAdsManagerModal()" class="admin-only-control hidden inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold text-white bg-purple-600 hover:bg-purple-700 rounded-xl shadow-xs transition">
+                <button type="button" onclick="openAdsManagerModal()" class="admin-only-control hidden inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold text-purple-800 bg-purple-50 hover:bg-purple-100 rounded-xl border border-purple-200 transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
                     </svg>
                     <span>Add Ads</span>
                 </button>
 
-                <button type="button" id="adminBulkBtn" onclick="openBulkModal()" class="admin-only-control hidden inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-xl border border-emerald-200 transition">
+                <button type="button" onclick="openBulkModal()" class="admin-only-control hidden inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 rounded-xl border border-emerald-200 transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>
-                    <span>Paste ពី Excel</span>
+                    <span class="hidden md:inline">Paste ពី Excel</span>
+                    <span class="md:hidden">Excel</span>
                 </button>
 
-                <button type="button" id="adminAddProductBtn" onclick="openAddModal()" class="admin-only-control hidden inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-xs transition">
+                <button type="button" onclick="openAddModal()" class="admin-only-control hidden inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-2xs transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
                     </svg>
-                    <span>+ បន្ថែមទំនិញថ្មី</span>
+                    <span>បន្ថែមទំនិញ</span>
                 </button>
 
-                <button type="button" onclick="clearAllQuantities()" title="សម្អាតចំនួនកម្មង់ទាំងអស់" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
+                <button type="button" onclick="clearAllQuantities()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                     </svg>
-                    <span class="hidden sm:inline">សម្អាតចំនួន</span>
+                    <span>សម្អាតចំនួន</span>
                 </button>
-            </div>
-        </div>
-
-        <!-- Admin Status Banner -->
-        <div id="adminModeBanner" class="hidden bg-amber-500 text-white text-xs py-1.5 px-4">
-            <div class="max-w-[2400px] mx-auto flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2 font-medium flex-wrap">
-                    <span class="px-2 py-0.5 bg-white/20 rounded font-bold">ADMIN MODE</span>
-                    <span id="activeAdminBadge" class="px-2 py-0.5 bg-slate-900/30 rounded font-semibold">Admin: Main Admin</span>
-                    <span>សិទ្ធិគ្រប់គ្រងពេញលេញត្រូវបានបើក៖ អ្នកអាច <b>បន្ថែម / កែប្រែ / លុបទំនិញ</b>, <b>Paste ពី Excel</b>, <b>គ្រប់គ្រង Stock In / Out</b>, <b>Add Ads</b>, <b>Add Admin ថ្មី</b> និង <b>មើលប្រវត្តិ Admin</b>។</span>
-                </div>
-                <button type="button" onclick="exitAdminMode()" class="underline font-semibold hover:text-amber-100">ចាកចេញពី Admin</button>
             </div>
         </div>
     </header>
 
-    <!-- Main Container -->
     <main class="max-w-[2400px] mx-auto px-3 sm:px-5 pt-4 space-y-4">
-        <!-- Customer Information Card -->
+        <!-- Admin Mode Status Banner -->
+        <div id="adminModeBanner" class="hidden bg-amber-50 border border-amber-300 rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-amber-950">
+            <div class="flex items-center gap-2 flex-wrap">
+                <span id="activeAdminBadge" class="px-2.5 py-0.5 rounded-full bg-amber-600 text-white font-bold text-xs">Admin: Main Admin</span>
+                <span>អ្នកអាចបន្ថែម/កែប្រែ/លុបទំនិញ គ្រប់គ្រងស្តុក កំណត់ Ads និងបន្ថែម Admin ថ្មីបាន។</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="openAddAdminModal()" class="px-3 py-1.5 text-xs font-semibold text-amber-950 bg-amber-200/80 hover:bg-amber-300 rounded-xl transition">
+                    + Add Admin ថ្មី
+                </button>
+                <button type="button" onclick="exitAdminMode()" class="px-3 py-1.5 text-xs font-semibold text-white bg-slate-800 hover:bg-slate-900 rounded-xl transition">
+                    ចាកចេញពី Admin
+                </button>
+            </div>
+        </div>
+
+        <!-- Customer Info Section (2 Options: Direct Typing OR Select Preset) -->
         <section class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-2xs border border-slate-200/80">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                    <div class="flex items-center justify-between gap-2 mb-1">
-                        <label for="customerName" class="block text-xs font-medium text-slate-600">ឈ្មោះអ្នកកម្មង់ / ជាង / ហាង</label>
-                        <button type="button" id="manageCustomerPresetsBtn" onclick="openCustomerPresetsModal('name')" class="admin-only-control hidden text-[11px] font-semibold text-blue-600 hover:text-blue-800 hover:underline transition">
-                            + កំណត់បញ្ជីឈ្មោះ
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                <!-- Field 1: Customer / Shop Name -->
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <label for="customerName" class="block text-xs font-semibold text-slate-700">ឈ្មោះអ្នកកម្មង់ / ជាង / ហាង</label>
+                        <button type="button" onclick="openCustomerPresetsModal('name')" class="admin-only-control hidden text-[11px] font-semibold text-blue-600 hover:underline">
+                            + កែតម្រូវបញ្ជីឈ្មោះ
                         </button>
                     </div>
-                    <div class="flex items-center gap-1.5">
-                        <input type="text" id="customerName" oninput="saveCustomerInfo()" placeholder="វាយឈ្មោះ ឬជ្រើសរើសពីបញ្ជី..."
-                            class="flex-1 min-w-0 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition">
-                        <select id="customerNamePresetSelect" aria-label="ជ្រើសរើសឈ្មោះអ្នកកម្មង់ ឬហាង" onchange="handleCustomerPresetSelect('name')"
-                            class="w-36 sm:w-44 px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition shrink-0">
-                            <option value="">-- ជ្រើសរើស --</option>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <input type="text" id="customerName" oninput="saveCustomerInfo()" placeholder="វាយឈ្មោះផ្ទាល់..."
+                            class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition">
+                        <select id="customerNamePresetSelect" onchange="handleCustomerPresetSelect('name')"
+                            class="w-full px-3 py-2 bg-blue-50/60 border border-blue-200 rounded-xl text-sm text-slate-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition">
+                            <option value="">-- ជ្រើសរើសពីបញ្ជី --</option>
                         </select>
                     </div>
                 </div>
-                <div>
-                    <div class="flex items-center justify-between gap-2 mb-1">
-                        <label for="customerNote" class="block text-xs font-medium text-slate-600">លេខទូរស័ព្ទ / ទីតាំង / ចំណាំ</label>
-                        <button type="button" id="manageNotePresetsBtn" onclick="openCustomerPresetsModal('note')" class="admin-only-control hidden text-[11px] font-semibold text-blue-600 hover:text-blue-800 hover:underline transition">
-                            + កំណត់បញ្ជីទីតាំង/ចំណាំ
+
+                <!-- Field 2: Phone / Location / Note -->
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <label for="customerNote" class="block text-xs font-semibold text-slate-700">លេខទូរស័ព្ទ / ទីតាំង / ចំណាំ</label>
+                        <button type="button" onclick="openCustomerPresetsModal('note')" class="admin-only-control hidden text-[11px] font-semibold text-blue-600 hover:underline">
+                            + កែតម្រូវបញ្ជីទីតាំង
                         </button>
                     </div>
-                    <div class="flex items-center gap-1.5">
-                        <input type="text" id="customerNote" oninput="saveCustomerInfo()" placeholder="វាយលេខទូរស័ព្ទ/ទីតាំង ឬជ្រើសរើស..."
-                            class="flex-1 min-w-0 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition">
-                        <select id="customerNotePresetSelect" aria-label="ជ្រើសរើសលេខទូរស័ព្ទ ទីតាំង ឬចំណាំ" onchange="handleCustomerPresetSelect('note')"
-                            class="w-36 sm:w-44 px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition shrink-0">
-                            <option value="">-- ជ្រើសរើស --</option>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <input type="text" id="customerNote" oninput="saveCustomerInfo()" placeholder="វាយទូរស័ព្ទ/ទីតាំងផ្ទាល់..."
+                            class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition">
+                        <select id="customerNotePresetSelect" onchange="handleCustomerPresetSelect('note')"
+                            class="w-full px-3 py-2 bg-blue-50/60 border border-blue-200 rounded-xl text-sm text-slate-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition">
+                            <option value="">-- ជ្រើសរើសពីបញ្ជី --</option>
                         </select>
                     </div>
                 </div>
@@ -605,6 +625,21 @@
                         </button>
                     </div>
 
+                    <!-- Custom Firebase Config Setup (For Live Server / Hosting) -->
+                    <div class="p-3 bg-sky-50/70 border border-sky-200 rounded-xl space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-bold text-sky-950">ការកំណត់ Firebase ផ្ទាល់ខ្លួន (សម្រាប់ Live Server / Hosting)</span>
+                            <span id="firebaseConfigStatusText" class="text-[10px] font-semibold text-sky-700"></span>
+                        </div>
+                        <textarea id="customFirebaseConfigInput" rows="3" placeholder='Paste firebaseConfig JSON នៅទីនេះ ឧ. {"apiKey":"...","authDomain":"...","projectId":"..."}'
+                            class="w-full p-2 bg-white border border-sky-200 rounded-lg text-[11px] font-mono focus:outline-none focus:border-sky-500"></textarea>
+                        <div class="flex items-center justify-end gap-2">
+                            <button type="button" onclick="saveCustomFirebaseConfig()" class="px-3 py-1.5 text-xs font-semibold text-white bg-sky-600 hover:bg-sky-700 rounded-lg transition">
+                                ភ្ជាប់ Firebase នេះ
+                            </button>
+                        </div>
+                    </div>
+
                     <!-- Registered Admins List -->
                     <div class="p-3 bg-amber-50/60 border border-amber-200/80 rounded-xl space-y-2">
                         <div class="text-[11px] font-bold text-amber-950">បញ្ជី Admin ដែលមានសិទ្ធិគ្រប់គ្រង (<span id="adminAccountsCount">1</span>)</div>
@@ -831,12 +866,447 @@
     </div>
 
     <!-- Toast Notification -->
-    <div id="toast" class="fixed top-5 right-5 z-[60] hidden items-center gap-2 px-4 py-3 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-xl transition-all">
-        <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-        </svg>
-        <span id="toastMessage">បានចម្លងរួចរាល់!</span>
+    <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-[75] hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-xl border border-slate-700/80 max-w-[90vw]">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+        <span id="toastMessage"></span>
     </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot, collection, writeBatch } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getAnalytics, isSupported, logEvent } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
+
+        // ប្រសិនបើអ្នកបើកលើ VS Code Live Server ឬ Hosting ផ្ទាល់ខ្លួន សូមដាក់ firebaseConfig របស់អ្នកនៅទីនេះ៖
+        const MANUAL_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyAVTPDKndwqatUDmDgyvqODvbHTMZM5qmc",
+            authDomain: "boyna-7aec2.firebaseapp.com",
+            projectId: "boyna-7aec2",
+            storageBucket: "boyna-7aec2.firebasestorage.app",
+            messagingSenderId: "197659967369",
+            appId: "1:197659967369:web:942b266822fa37e706eb58",
+            measurementId: "G-6V159BRJ7H"
+        };
+
+        let db = null;
+        let auth = null;
+        let analytics = null;
+        let currentCloudUser = null;
+        let cloudSyncReady = false;
+        let localMutationSeq = 0;
+        let cloudPermissionBlocked = false;
+
+        function getAppNamespaceId() {
+            if (typeof __app_id !== 'undefined' && __app_id) {
+                return String(__app_id).replace(/[^a-zA-Z0-9_-]/g, '_');
+            }
+            const cfg = resolveFirebaseConfig();
+            return (cfg && cfg.projectId) ? String(cfg.projectId).replace(/[^a-zA-Z0-9_-]/g, '_') : 'boyna_7aec2';
+        }
+
+        function getPublicCollectionRef(colName) {
+            const appId = getAppNamespaceId();
+            return collection(db, 'artifacts', appId, 'public', 'data', colName);
+        }
+
+        function getPublicDocRef(colName, docId) {
+            const appId = getAppNamespaceId();
+            return doc(db, 'artifacts', appId, 'public', 'data', colName, docId);
+        }
+
+        function updateCloudSyncBadge(state, label) {
+            const badge = document.getElementById('cloudSyncBadge');
+            if (!badge) return;
+            if (state === 'connected') {
+                badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>${label || 'Cloud Sync ភ្ជាប់រួចរាល់'}</span>`;
+            } else if (state === 'offline') {
+                badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-600 border border-slate-200';
+                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span><span>${label || 'Offline Mode'}</span>`;
+            } else {
+                badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200';
+                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span><span>${label || 'កំពុងភ្ជាប់ Cloud...'}</span>`;
+            }
+        }
+
+        function resolveFirebaseConfig() {
+            if (window.__customFirebaseConfig && window.__customFirebaseConfig.apiKey) {
+                return window.__customFirebaseConfig;
+            }
+            if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                return typeof __firebase_config === 'string'
+                    ? JSON.parse(__firebase_config)
+                    : __firebase_config;
+            }
+            if (MANUAL_FIREBASE_CONFIG && MANUAL_FIREBASE_CONFIG.apiKey && MANUAL_FIREBASE_CONFIG.projectId) {
+                return MANUAL_FIREBASE_CONFIG;
+            }
+            return null;
+        }
+
+        async function initCloudSync() {
+            try {
+                const firebaseConfig = resolveFirebaseConfig();
+                if (!firebaseConfig || !firebaseConfig.apiKey || !firebaseConfig.projectId) {
+                    updateCloudSyncBadge('offline', 'មិនទាន់ដាក់ Firebase Config');
+                    return;
+                }
+
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+                try {
+                    if (typeof getAnalytics === 'function' && await isSupported()) {
+                        analytics = getAnalytics(app);
+                        logEvent(analytics, 'app_open', { app_name: 'the-k-order-tool' });
+                    }
+                } catch (analyticsErr) {
+                    console.warn('Firebase Analytics optional fallback:', analyticsErr);
+                }
+
+                let authenticated = false;
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    try {
+                        const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                        currentCloudUser = cred.user;
+                        authenticated = Boolean(currentCloudUser);
+                    } catch (customTokenErr) {
+                        console.warn('Custom token sign-in fallback:', customTokenErr?.code || customTokenErr);
+                    }
+                }
+
+                if (!authenticated) {
+                    try {
+                        const cred = await signInAnonymously(auth);
+                        currentCloudUser = cred.user;
+                        authenticated = Boolean(currentCloudUser);
+                    } catch (anonErr) {
+                        const errCode = anonErr?.code || '';
+                        if (errCode === 'auth/configuration-not-found' || errCode === 'auth/admin-restricted-operation') {
+                            console.warn('Firebase Auth provider not enabled; continuing with direct Firestore sync.');
+                            currentCloudUser = { uid: 'guest_sync_client' };
+                            authenticated = true;
+                        } else {
+                            throw anonErr;
+                        }
+                    }
+                }
+
+                if (!authenticated || !currentCloudUser) {
+                    updateCloudSyncBadge('offline', 'ការផ្ទៀងផ្ទាត់ Cloud បរាជ័យ');
+                    return;
+                }
+
+                cloudSyncReady = true;
+                updateCloudSyncBadge('connected', 'Cloud Sync Live');
+                subscribeToCloudData();
+            } catch (err) {
+                console.error('Cloud init error:', err);
+                updateCloudSyncBadge('offline', 'Offline Mode');
+            }
+        }
+
+        function subscribeToCloudData() {
+            if (!db || !currentCloudUser) return;
+
+            // 1. Real-time Products Collection
+            let seededDefaultProducts = false;
+            onSnapshot(
+                getPublicCollectionRef('products'),
+                async (snapshot) => {
+                    if (snapshot.empty && !seededDefaultProducts) {
+                        seededDefaultProducts = true;
+                        try {
+                            const batch = writeBatch(db);
+                            const initialItems = products.length > 0 ? products : defaultProducts;
+                            initialItems.forEach((item, index) => {
+                                const docRef = getPublicDocRef('products', item.id);
+                                batch.set(docRef, {
+                                    ...item,
+                                    sortOrder: index,
+                                    updatedAt: Date.now()
+                                });
+                            });
+                            await batch.commit();
+                        } catch (seedErr) {
+                            console.error('Seed products error:', seedErr);
+                        }
+                        return;
+                    }
+
+                    const remoteProducts = [];
+                    snapshot.forEach((docSnap) => {
+                        const data = docSnap.data();
+                        if (data) {
+                            const remoteSeq = Number(data._mutationSeq || 0);
+                            const localProd = products.find(p => p.id === docSnap.id);
+                            const localSeq = Number((localProd && localProd._mutationSeq) || 0);
+                            const chosen = (localProd && localSeq > remoteSeq)
+                                ? { ...localProd }
+                                : { ...data, id: docSnap.id };
+
+                            remoteProducts.push({
+                                ...chosen,
+                                id: docSnap.id,
+                                stock: Number.isFinite(Number(chosen.stock)) ? Math.max(0, Math.floor(Number(chosen.stock))) : 0,
+                                image: chosen.image || makeSvgPlaceholder(chosen.sku || chosen.name),
+                                _mutationSeq: Math.max(remoteSeq, localSeq)
+                            });
+                        }
+                    });
+
+                    remoteProducts.sort((a, b) => (Number(a.sortOrder ?? 0) - Number(b.sortOrder ?? 0)));
+                    products = remoteProducts;
+                    try {
+                        localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(products));
+                    } catch (e) {}
+                    populateCategories();
+                    renderProducts();
+
+                    if (!document.getElementById('summaryModal').classList.contains('hidden')) {
+                        renderSummaryModalContent();
+                    }
+                    if (!document.getElementById('stockModal').classList.contains('hidden')) {
+                        updateSelectedProductStockHint();
+                    }
+                },
+                (err) => {
+                    console.error('Products snapshot error:', err);
+                    if (err && err.code === 'permission-denied') {
+                        cloudPermissionBlocked = true;
+                        updateCloudSyncBadge('offline', 'Firestore Rules បិទ (ប្រើ Local Save)');
+                    }
+                }
+            );
+
+            // 2. Real-time Shared App Settings (Presets, Ads, Admin Accounts, Primary PIN)
+            onSnapshot(
+                getPublicDocRef('app_settings', 'global_config'),
+                async (docSnap) => {
+                    if (!docSnap.exists()) {
+                        try {
+                            await setDoc(getPublicDocRef('app_settings', 'global_config'), {
+                                customerPresets,
+                                notePresets,
+                                adConfig,
+                                adminAccounts,
+                                primaryPin: getAdminPinCode(),
+                                updatedAt: Date.now()
+                            }, { merge: true });
+                        } catch (e) {
+                            console.error('Init global_config error:', e);
+                        }
+                        return;
+                    }
+
+                    const cfg = docSnap.data();
+                    if (!cfg) return;
+
+                    if (Array.isArray(cfg.customerPresets)) {
+                        customerPresets = cfg.customerPresets.map(n => String(n).trim()).filter(Boolean);
+                    }
+                    if (Array.isArray(cfg.notePresets)) {
+                        notePresets = cfg.notePresets.map(n => String(n).trim()).filter(Boolean);
+                    }
+                    renderCustomerPresetsSelect();
+                    if (!document.getElementById('customerPresetsModal').classList.contains('hidden')) {
+                        renderCustomerPresetsList();
+                    }
+
+                    if (cfg.adConfig && typeof cfg.adConfig === 'object') {
+                        const detectedType = cfg.adConfig.mediaType === 'video' ? 'video' : 'picture';
+                        adConfig = {
+                            enabled: cfg.adConfig.enabled !== false,
+                            mediaType: detectedType,
+                            title: String(cfg.adConfig.title || defaultAdConfig.title).trim(),
+                            image: cfg.adConfig.image || defaultAdConfig.image,
+                            video: String(cfg.adConfig.video || '').trim(),
+                            link: String(cfg.adConfig.link || '').trim()
+                        };
+                    }
+
+                    if (typeof cfg.primaryPin === 'string' && cfg.primaryPin.trim().length >= 4) {
+                        window.__cloudPrimaryPin = cfg.primaryPin.trim();
+                    }
+
+                    if (Array.isArray(cfg.adminAccounts) && cfg.adminAccounts.length > 0) {
+                        adminAccounts = cfg.adminAccounts.map((acc, idx) => ({
+                            id: acc.id || ('admin_' + idx),
+                            name: String(acc.name || DEFAULT_MAIN_ADMIN_NAME).trim() || DEFAULT_MAIN_ADMIN_NAME,
+                            pin: String(acc.pin || getAdminPinCode()).trim(),
+                            isPrimary: Boolean(acc.isPrimary || idx === 0)
+                        }));
+                        renderAdminAccountsList();
+                    }
+                },
+                (err) => {
+                    console.error('Settings snapshot error:', err);
+                }
+            );
+
+            // 3. Real-time Stock Movement Logs
+            onSnapshot(
+                getPublicCollectionRef('stock_logs'),
+                (snapshot) => {
+                    const logs = [];
+                    snapshot.forEach((docSnap) => {
+                        logs.push({ id: docSnap.id, ...docSnap.data() });
+                    });
+                    logs.sort((a, b) => (Number(b.createdAtMs || 0) - Number(a.createdAtMs || 0)));
+                    stockLogs = logs.slice(0, 200);
+                    if (!document.getElementById('stockModal').classList.contains('hidden')) {
+                        renderStockLogsTable();
+                    }
+                },
+                (err) => {
+                    console.error('Stock logs snapshot error:', err);
+                }
+            );
+
+            // 4. Real-time Admin Stock Edit History
+            onSnapshot(
+                getPublicCollectionRef('admin_stock_history'),
+                (snapshot) => {
+                    const entries = [];
+                    snapshot.forEach((docSnap) => {
+                        entries.push({ id: docSnap.id, ...docSnap.data() });
+                    });
+                    entries.sort((a, b) => (Number(b.createdAtMs || 0) - Number(a.createdAtMs || 0)));
+                    adminStockHistory = entries.slice(0, 300);
+                    if (!document.getElementById('stockModal').classList.contains('hidden')) {
+                        renderAdminStockHistory();
+                    }
+                },
+                (err) => {
+                    console.error('Admin history snapshot error:', err);
+                }
+            );
+        }
+
+        window.cloudSyncBridge = {
+            isReady: () => Boolean(cloudSyncReady && db && currentCloudUser && !cloudPermissionBlocked),
+            upsertProduct: async (productObj, sortOrder = 0) => {
+                if (!db || !currentCloudUser || cloudPermissionBlocked || !productObj || !productObj.id) return;
+                try {
+                    await setDoc(getPublicDocRef('products', productObj.id), {
+                        ...productObj,
+                        sortOrder,
+                        updatedAt: Date.now()
+                    }, { merge: true });
+                } catch (err) {
+                    if (err && err.code === 'permission-denied') {
+                        cloudPermissionBlocked = true;
+                        updateCloudSyncBadge('offline', 'Firestore Rules បិទ (ប្រើ Local Save)');
+                    }
+                    throw err;
+                }
+            },
+            replaceAllProducts: async (newProductsList) => {
+                if (!db || !currentCloudUser || cloudPermissionBlocked) return;
+                try {
+                    const batch = writeBatch(db);
+                    const newIds = new Set(newProductsList.map(p => p.id));
+                    products.forEach(oldP => {
+                        if (!newIds.has(oldP.id)) {
+                            batch.delete(getPublicDocRef('products', oldP.id));
+                        }
+                    });
+                    newProductsList.forEach((item, idx) => {
+                        batch.set(getPublicDocRef('products', item.id), {
+                            ...item,
+                            sortOrder: idx,
+                            updatedAt: Date.now()
+                        }, { merge: true });
+                    });
+                    await batch.commit();
+                } catch (err) {
+                    if (err && err.code === 'permission-denied') {
+                        cloudPermissionBlocked = true;
+                        updateCloudSyncBadge('offline', 'Firestore Rules បិទ (ប្រើ Local Save)');
+                    }
+                    throw err;
+                }
+            },
+            saveGlobalSettings: async (partialSettings) => {
+                if (!db || !currentCloudUser || cloudPermissionBlocked) return;
+                try {
+                    await setDoc(getPublicDocRef('app_settings', 'global_config'), {
+                        ...partialSettings,
+                        updatedAt: Date.now()
+                    }, { merge: true });
+                } catch (err) {
+                    if (err && err.code === 'permission-denied') {
+                        cloudPermissionBlocked = true;
+                        updateCloudSyncBadge('offline', 'Firestore Rules បិទ (ប្រើ Local Save)');
+                    }
+                    throw err;
+                }
+            },
+            addStockLogDoc: async (logEntry) => {
+                if (!db || !currentCloudUser || cloudPermissionBlocked || !logEntry || !logEntry.id) return;
+                try {
+                    await setDoc(getPublicDocRef('stock_logs', logEntry.id), {
+                        ...logEntry,
+                        createdAtMs: Date.now()
+                    });
+                } catch (err) {
+                    if (err && err.code === 'permission-denied') {
+                        cloudPermissionBlocked = true;
+                    }
+                    throw err;
+                }
+            },
+            addAdminHistoryDoc: async (historyEntry) => {
+                if (!db || !currentCloudUser || cloudPermissionBlocked || !historyEntry || !historyEntry.id) return;
+                try {
+                    await setDoc(getPublicDocRef('admin_stock_history', historyEntry.id), {
+                        ...historyEntry,
+                        createdAtMs: Date.now()
+                    });
+                } catch (err) {
+                    if (err && err.code === 'permission-denied') {
+                        cloudPermissionBlocked = true;
+                    }
+                    throw err;
+                }
+            }
+        };
+
+        window.saveCustomFirebaseConfig = async function () {
+            const raw = (document.getElementById('customFirebaseConfigInput')?.value || '').trim();
+            if (!raw) {
+                showToast('សូម Paste កូដ firebaseConfig JSON ជាមុនសិន');
+                return;
+            }
+            try {
+                const parsed = JSON.parse(raw);
+                if (!parsed.apiKey || !parsed.projectId) {
+                    showToast('firebaseConfig ត្រូវតែមាន apiKey និង projectId');
+                    return;
+                }
+                window.__customFirebaseConfig = parsed;
+                updateCloudSyncBadge('connecting', 'កំពុងភ្ជាប់ Firebase...');
+                await initCloudSync();
+                if (cloudSyncReady) {
+                    await window.cloudSyncBridge.replaceAllProducts(products);
+                    await window.cloudSyncBridge.saveGlobalSettings({
+                        customerPresets,
+                        notePresets,
+                        adConfig,
+                        adminAccounts,
+                        primaryPin: getAdminPinCode()
+                    });
+                    showToast('បានភ្ជាប់ Firebase ផ្ទាល់ខ្លួន និង Sync ទិន្នន័យជោគជ័យ!');
+                }
+            } catch (e) {
+                showToast('ទម្រង់ JSON មិនត្រឹមត្រូវទេ (សូមប្រើសញ្ញា " " ជុំវិញឈ្មោះ Key)');
+            }
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initCloudSync();
+        });
+    </script>
 
     <script>
         function makeSvgPlaceholder(label, bgColor = '#e2e8f0', textColor = '#1e293b') {
@@ -917,16 +1387,23 @@
         let activeRecognition = null;
 
         function getAdminPinCode() {
-            const saved = localStorage.getItem(STORAGE_KEY_ADMIN_PIN);
-            return saved && saved.trim().length > 0 ? saved.trim() : DEFAULT_ADMIN_PIN_CODE;
+            if (window.__cloudPrimaryPin && String(window.__cloudPrimaryPin).trim().length > 0) {
+                return String(window.__cloudPrimaryPin).trim();
+            }
+            return DEFAULT_ADMIN_PIN_CODE;
         }
 
         function saveAdminAccounts() {
-            localStorage.setItem(STORAGE_KEY_ADMIN_ACCOUNTS, JSON.stringify(adminAccounts));
+            if (window.cloudSyncBridge && window.cloudSyncBridge.isReady()) {
+                window.cloudSyncBridge.saveGlobalSettings({
+                    adminAccounts,
+                    primaryPin: getAdminPinCode()
+                }).catch(err => console.error('Cloud saveAdminAccounts error:', err));
+            }
         }
 
         function saveAdminStockHistory() {
-            localStorage.setItem(STORAGE_KEY_ADMIN_STOCK_HISTORY, JSON.stringify(adminStockHistory));
+            // Persisted directly to Cloud Firestore in recordAdminStockEdit()
         }
 
         function getCurrentAdminLabel() {
@@ -972,20 +1449,22 @@
             if (adminStockHistory.length > 300) {
                 adminStockHistory = adminStockHistory.slice(0, 300);
             }
-            saveAdminStockHistory();
+            if (window.cloudSyncBridge && window.cloudSyncBridge.isReady()) {
+                window.cloudSyncBridge.addAdminHistoryDoc(entry).catch(err => console.error('Cloud addAdminHistoryDoc error:', err));
+            }
             renderAdminStockHistory();
         }
 
         function loadState() {
             try {
-                const savedProducts = localStorage.getItem(STORAGE_KEY_PRODUCTS);
-                if (savedProducts) {
-                    const parsed = JSON.parse(savedProducts);
+                const savedProds = localStorage.getItem(STORAGE_KEY_PRODUCTS);
+                if (savedProds) {
+                    const parsed = JSON.parse(savedProds);
                     if (Array.isArray(parsed) && parsed.length > 0) {
-                        products = parsed.map(p => ({
-                            ...p,
-                            stock: Number.isFinite(Number(p.stock)) ? Math.max(0, Math.floor(Number(p.stock))) : 0,
-                            image: p.image || makeSvgPlaceholder(p.sku || p.name)
+                        products = parsed.map(item => ({
+                            ...item,
+                            stock: Number.isFinite(Number(item.stock)) ? Math.max(0, Math.floor(Number(item.stock))) : 0,
+                            image: item.image || makeSvgPlaceholder(item.sku || item.name)
                         }));
                     } else {
                         products = structuredClone(defaultProducts);
@@ -998,13 +1477,6 @@
             }
 
             try {
-                const savedCart = localStorage.getItem(STORAGE_KEY_CART);
-                cart = savedCart ? JSON.parse(savedCart) : {};
-            } catch (e) {
-                cart = {};
-            }
-
-            try {
                 const savedLogs = localStorage.getItem(STORAGE_KEY_STOCK_LOGS);
                 stockLogs = savedLogs ? JSON.parse(savedLogs) : [];
                 if (!Array.isArray(stockLogs)) stockLogs = [];
@@ -1013,15 +1485,18 @@
             }
 
             try {
-                const savedAccounts = localStorage.getItem(STORAGE_KEY_ADMIN_ACCOUNTS);
-                const parsedAccounts = savedAccounts ? JSON.parse(savedAccounts) : [];
-                if (Array.isArray(parsedAccounts) && parsedAccounts.length > 0) {
-                    adminAccounts = parsedAccounts.map((acc, idx) => ({
-                        id: acc.id || ('admin_' + idx),
-                        name: String(acc.name || DEFAULT_MAIN_ADMIN_NAME).trim() || DEFAULT_MAIN_ADMIN_NAME,
-                        pin: String(acc.pin || getAdminPinCode()).trim(),
-                        isPrimary: Boolean(acc.isPrimary || idx === 0)
-                    }));
+                const savedHistory = localStorage.getItem(STORAGE_KEY_ADMIN_STOCK_HISTORY);
+                adminStockHistory = savedHistory ? JSON.parse(savedHistory) : [];
+                if (!Array.isArray(adminStockHistory)) adminStockHistory = [];
+            } catch (e) {
+                adminStockHistory = [];
+            }
+
+            try {
+                const savedAdmins = localStorage.getItem(STORAGE_KEY_ADMIN_ACCOUNTS);
+                const parsedAdmins = savedAdmins ? JSON.parse(savedAdmins) : null;
+                if (Array.isArray(parsedAdmins) && parsedAdmins.length > 0) {
+                    adminAccounts = parsedAdmins;
                 } else {
                     adminAccounts = [{
                         id: 'admin_main',
@@ -1039,80 +1514,73 @@
                 }];
             }
 
-            try {
-                const savedAdminHist = localStorage.getItem(STORAGE_KEY_ADMIN_STOCK_HISTORY);
-                adminStockHistory = savedAdminHist ? JSON.parse(savedAdminHist) : [];
-                if (!Array.isArray(adminStockHistory)) adminStockHistory = [];
-            } catch (e) {
-                adminStockHistory = [];
-            }
-
-            try {
-                const savedCustomer = localStorage.getItem(STORAGE_KEY_CUSTOMER);
-                if (savedCustomer) {
-                    const parsedCust = JSON.parse(savedCustomer);
-                    document.getElementById('customerName').value = parsedCust.name || '';
-                    document.getElementById('customerNote').value = parsedCust.note || '';
-                }
-            } catch (e) {}
-
-            try {
-                const savedPresets = localStorage.getItem(STORAGE_KEY_CUSTOMER_PRESETS);
-                if (savedPresets) {
-                    const parsedPresets = JSON.parse(savedPresets);
-                    customerPresets = Array.isArray(parsedPresets) ? parsedPresets.map(n => String(n).trim()).filter(Boolean) : [...defaultCustomerPresets];
-                } else {
-                    customerPresets = [...defaultCustomerPresets];
-                }
-            } catch (e) {
-                customerPresets = [...defaultCustomerPresets];
-            }
-
-            try {
-                const savedNotePresets = localStorage.getItem(STORAGE_KEY_NOTE_PRESETS);
-                if (savedNotePresets) {
-                    const parsedNotes = JSON.parse(savedNotePresets);
-                    notePresets = Array.isArray(parsedNotes) ? parsedNotes.map(n => String(n).trim()).filter(Boolean) : [...defaultNotePresets];
-                } else {
-                    notePresets = [...defaultNotePresets];
-                }
-            } catch (e) {
-                notePresets = [...defaultNotePresets];
-            }
-
-            try {
-                const savedAd = localStorage.getItem(STORAGE_KEY_ADS_CONFIG);
-                if (savedAd) {
-                    const parsedAd = JSON.parse(savedAd);
-                    const detectedType = parsedAd.mediaType === 'video' ? 'video' : 'picture';
-                    adConfig = {
-                        enabled: parsedAd.enabled !== false,
-                        mediaType: detectedType,
-                        title: String(parsedAd.title || defaultAdConfig.title).trim(),
-                        image: parsedAd.image || defaultAdConfig.image,
-                        video: String(parsedAd.video || '').trim(),
-                        link: String(parsedAd.link || '').trim()
-                    };
-                } else {
-                    adConfig = structuredClone(defaultAdConfig);
-                }
-            } catch (e) {
-                adConfig = structuredClone(defaultAdConfig);
-            }
+            cart = {};
+            customerPresets = [...defaultCustomerPresets];
+            notePresets = [...defaultNotePresets];
+            adConfig = structuredClone(defaultAdConfig);
 
             renderCustomerPresetsSelect();
         }
 
         function saveProducts() {
-            localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(products));
+            localMutationSeq += 1;
+            const seqNow = localMutationSeq;
+            products = products.map((p, idx) => ({
+                ...p,
+                stock: Number.isFinite(Number(p.stock)) ? Math.max(0, Math.floor(Number(p.stock))) : 0,
+                sortOrder: idx,
+                _mutationSeq: seqNow
+            }));
+
+            try {
+                localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(products));
+            } catch (localErr) {
+                console.warn('Local storage save warning:', localErr);
+            }
+
+            if (window.cloudSyncBridge && window.cloudSyncBridge.isReady()) {
+                window.cloudSyncBridge.replaceAllProducts(products).catch(err => {
+                    console.error('Cloud saveProducts error:', err);
+                    if (err && err.code === 'permission-denied') {
+                        showToast('បានរក្សាទុកក្នុង Browser រួចរាល់ (Firestore Rules ត្រូវការបើក Read/Write)');
+                    } else {
+                        showToast('រក្សាទុកទៅ Cloud មានបញ្ហា សូមពិនិត្យទំហំរូបភាព/អ៊ីនធឺណិត');
+                    }
+                });
+            }
         }
 
         function saveCart() {
-            localStorage.setItem(STORAGE_KEY_CART, JSON.stringify(cart));
+            // Per-user session cart kept in memory
         }
 
         function saveStockLogs() {
-            localStorage.setItem(STORAGE_KEY_STOCK_LOGS, JSON.stringify(stockLogs));
+            try {
+                localStorage.setItem(STORAGE_KEY_STOCK_LOGS, JSON.stringify(stockLogs.slice(0, 200)));
+            } catch (e) {}
+            try {
+                localStorage.setItem(STORAGE_KEY_ADMIN_STOCK_HISTORY, JSON.stringify(adminStockHistory.slice(0, 300)));
+            } catch (e) {}
+            try {
+                localStorage.setItem(STORAGE_KEY_ADMIN_ACCOUNTS, JSON.stringify(adminAccounts));
+            } catch (e) {}
+        }
+
+        function saveProducts() {
+            if (window.cloudSyncBridge && window.cloudSyncBridge.isReady()) {
+                window.cloudSyncBridge.replaceAllProducts(products).catch(err => {
+                    console.error('Cloud saveProducts error:', err);
+                    showToast('រក្សាទុកទៅ Cloud មានបញ្ហា សូមពិនិត្យទំហំរូបភាព/អ៊ីនធឺណិត');
+                });
+            }
+        }
+
+        function saveCart() {
+            // Per-user session cart kept in memory
+        }
+
+        function saveStockLogs() {
+            // Persisted directly to Cloud Firestore in addStockLogEntry()
         }
 
         function saveCustomerInfo() {
@@ -1127,48 +1595,40 @@
             if (noteSelectEl && noteSelectEl.value && noteSelectEl.value !== noteInput.value) {
                 noteSelectEl.value = '';
             }
-
-            const cust = {
-                name: nameInput.value,
-                note: noteInput.value
-            };
-            localStorage.setItem(STORAGE_KEY_CUSTOMER, JSON.stringify(cust));
         }
 
         function saveCustomerPresets() {
-            localStorage.setItem(STORAGE_KEY_CUSTOMER_PRESETS, JSON.stringify(customerPresets));
+            if (window.cloudSyncBridge && window.cloudSyncBridge.isReady()) {
+                window.cloudSyncBridge.saveGlobalSettings({ customerPresets }).catch(err => console.error('Cloud saveCustomerPresets error:', err));
+            }
         }
 
         function saveNotePresets() {
-            localStorage.setItem(STORAGE_KEY_NOTE_PRESETS, JSON.stringify(notePresets));
+            if (window.cloudSyncBridge && window.cloudSyncBridge.isReady()) {
+                window.cloudSyncBridge.saveGlobalSettings({ notePresets }).catch(err => console.error('Cloud saveNotePresets error:', err));
+            }
         }
 
         function renderCustomerPresetsSelect() {
-            const nameSelectEl = document.getElementById('customerNamePresetSelect');
-            const noteSelectEl = document.getElementById('customerNotePresetSelect');
-            const nameVal = (document.getElementById('customerName').value || '').trim();
-            const noteVal = (document.getElementById('customerNote').value || '').trim();
+            const nameSelect = document.getElementById('customerNamePresetSelect');
+            const noteSelect = document.getElementById('customerNotePresetSelect');
 
-            if (nameSelectEl) {
-                nameSelectEl.innerHTML = '<option value="">-- ជ្រើសរើស --</option>';
-                customerPresets.forEach(preset => {
-                    const opt = document.createElement('option');
-                    opt.value = preset;
-                    opt.textContent = preset;
-                    nameSelectEl.appendChild(opt);
-                });
-                nameSelectEl.value = customerPresets.includes(nameVal) ? nameVal : '';
+            if (nameSelect) {
+                const prevName = nameSelect.value;
+                nameSelect.innerHTML = '<option value="">-- ជ្រើសរើសឈ្មោះពីបញ្ជី --</option>' +
+                    customerPresets.map(item => `<option value="${escapeAttr(item)}">${escapeHtml(item)}</option>`).join('');
+                if (customerPresets.includes(prevName)) {
+                    nameSelect.value = prevName;
+                }
             }
 
-            if (noteSelectEl) {
-                noteSelectEl.innerHTML = '<option value="">-- ជ្រើសរើស --</option>';
-                notePresets.forEach(preset => {
-                    const opt = document.createElement('option');
-                    opt.value = preset;
-                    opt.textContent = preset;
-                    noteSelectEl.appendChild(opt);
-                });
-                noteSelectEl.value = notePresets.includes(noteVal) ? noteVal : '';
+            if (noteSelect) {
+                const prevNote = noteSelect.value;
+                noteSelect.innerHTML = '<option value="">-- ជ្រើសរើសទីតាំង/ចំណាំ --</option>' +
+                    notePresets.map(item => `<option value="${escapeAttr(item)}">${escapeHtml(item)}</option>`).join('');
+                if (notePresets.includes(prevNote)) {
+                    noteSelect.value = prevNote;
+                }
             }
         }
 
@@ -1390,12 +1850,12 @@
                 return;
             }
 
-            localStorage.setItem(STORAGE_KEY_ADMIN_PIN, newPin);
+            window.__cloudPrimaryPin = newPin;
             const mainAcc = adminAccounts.find(a => a.isPrimary || a.id === 'admin_main');
             if (mainAcc) {
                 mainAcc.pin = newPin;
-                saveAdminAccounts();
             }
+            saveAdminAccounts();
             document.getElementById('currentPinForChange').value = '';
             document.getElementById('newAdminPinInput').value = '';
             document.getElementById('adminPinInput').value = newPin;
@@ -2211,7 +2671,7 @@
         }
 
         function addStockLogEntry(product, type, qty, balanceAfter, note = '') {
-            stockLogs.unshift({
+            const logItem = {
                 id: 'log_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
                 date: formatNowKhmer(),
                 adminName: getCurrentAdminLabel(),
@@ -2223,9 +2683,13 @@
                 qty: Number(qty) || 0,
                 balanceAfter: Number(balanceAfter) || 0,
                 note: note || ''
-            });
+            };
+            stockLogs.unshift(logItem);
             if (stockLogs.length > 200) {
                 stockLogs = stockLogs.slice(0, 200);
+            }
+            if (window.cloudSyncBridge && window.cloudSyncBridge.isReady()) {
+                window.cloudSyncBridge.addStockLogDoc(logItem).catch(err => console.error('Cloud addStockLogDoc error:', err));
             }
         }
 
@@ -2473,47 +2937,11 @@
 
         // Ads Configuration & 10s Trigger / 5s Display / Instant Skip (Picture & Link + Video)
         function saveAdConfig() {
-            localStorage.setItem(STORAGE_KEY_ADS_CONFIG, JSON.stringify(adConfig));
-        }
-
-        function getSelectedAdMediaType() {
-            const videoRadio = document.getElementById('adTypeVideoRadio');
-            return videoRadio && videoRadio.checked ? 'video' : 'picture';
-        }
-
-        function handleAdMediaTypeChange() {
-            const mediaType = getSelectedAdMediaType();
-            const fileInput = document.getElementById('adImageFileInput');
-            const fileLabel = document.getElementById('adFileLabel');
-            const urlInput = document.getElementById('adImageUrlInput');
-            const urlLabel = document.getElementById('adUrlLabel');
-            const linkWrapper = document.getElementById('adLinkFieldWrapper');
-            const imgPreview = document.getElementById('adImagePreview');
-            const vidPreview = document.getElementById('adVideoPreview');
-
-            fileInput.value = '';
-            if (mediaType === 'video') {
-                fileLabel.textContent = 'ជ្រើសរើសវីដេអូ Ads ពីឧបករណ៍ (MP4 / WebM)';
-                fileInput.accept = 'video/*';
-                urlLabel.textContent = 'ឬ ដាក់ Link វីដេអូ Ads (Video URL)';
-                urlInput.placeholder = 'https://example.com/ad-video.mp4';
-                urlInput.value = adConfig.video && !adConfig.video.startsWith('data:video/') ? adConfig.video : '';
-                linkWrapper.classList.add('hidden');
-                imgPreview.classList.add('hidden');
-                vidPreview.classList.remove('hidden');
-                vidPreview.src = adConfig.video || '';
-                try { vidPreview.load(); } catch (e) {}
-            } else {
-                fileLabel.textContent = 'ជ្រើសរើសរូបភាព Ads ពីឧបករណ៍';
-                fileInput.accept = 'image/*';
-                urlLabel.textContent = 'ឬ ដាក់ Link រូបភាព Ads (Image URL)';
-                urlInput.placeholder = 'https://example.com/ad-banner.jpg';
-                urlInput.value = adConfig.image && !adConfig.image.startsWith('data:image/') ? adConfig.image : '';
-                linkWrapper.classList.remove('hidden');
-                vidPreview.pause();
-                vidPreview.classList.add('hidden');
-                imgPreview.classList.remove('hidden');
-                imgPreview.src = adConfig.image || defaultAdConfig.image;
+            if (window.cloudSyncBridge && window.cloudSyncBridge.isReady()) {
+                window.cloudSyncBridge.saveGlobalSettings({ adConfig }).catch(err => {
+                    console.error('Cloud saveAdConfig error:', err);
+                    showToast('រក្សាទុក Ads ទៅ Cloud មានបញ្ហា (ឯកសារអាចធំលើស 1MB)');
+                });
             }
         }
 
@@ -2541,6 +2969,52 @@
             const modal = document.getElementById('adsManagerModal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
+        }
+
+        function getSelectedAdMediaType() {
+            const vidRadio = document.getElementById('adTypeVideoRadio');
+            return (vidRadio && vidRadio.checked) ? 'video' : 'picture';
+        }
+
+        function handleAdMediaTypeChange() {
+            const mediaType = getSelectedAdMediaType();
+            const isVideo = mediaType === 'video';
+            const imgPreview = document.getElementById('adImagePreview');
+            const vidPreview = document.getElementById('adVideoPreview');
+            const fileInput = document.getElementById('adImageFileInput');
+            const fileLabel = document.getElementById('adFileLabel');
+            const urlInput = document.getElementById('adImageUrlInput');
+            const urlLabel = document.getElementById('adUrlLabel');
+            const linkWrapper = document.getElementById('adLinkFieldWrapper');
+
+            fileInput.value = '';
+
+            if (isVideo) {
+                imgPreview.classList.add('hidden');
+                vidPreview.classList.remove('hidden');
+                fileInput.accept = 'video/*';
+                fileLabel.textContent = 'ជ្រើសរើសវីដេអូ Ads ពីឧបករណ៍ (Video)';
+                urlLabel.textContent = 'ឬ ដាក់ Link វីដេអូ Ads (Video URL .mp4)';
+                urlInput.placeholder = 'https://example.com/promo-video.mp4';
+                urlInput.value = adConfig.video && !adConfig.video.startsWith('data:video/') ? adConfig.video : '';
+                if (adConfig.video) {
+                    vidPreview.src = adConfig.video;
+                } else {
+                    vidPreview.removeAttribute('src');
+                }
+                linkWrapper.classList.add('hidden');
+            } else {
+                try { vidPreview.pause(); } catch (e) {}
+                vidPreview.classList.add('hidden');
+                imgPreview.classList.remove('hidden');
+                fileInput.accept = 'image/*';
+                fileLabel.textContent = 'ជ្រើសរើសរូបភាព Ads ពីឧបករណ៍';
+                urlLabel.textContent = 'ឬ ដាក់ Link រូបភាព Ads (Image URL)';
+                urlInput.placeholder = 'https://example.com/ad-banner.jpg';
+                urlInput.value = adConfig.image && !adConfig.image.startsWith('data:image/') ? adConfig.image : '';
+                imgPreview.src = adConfig.image || defaultAdConfig.image;
+                linkWrapper.classList.remove('hidden');
+            }
         }
 
         function handleAdFileSelect(event) {
@@ -2760,6 +3234,7 @@
         function showToast(msg) {
             const toast = document.getElementById('toast');
             const toastMsg = document.getElementById('toastMessage');
+            if (!toast || !toastMsg) return;
             toastMsg.textContent = msg;
             toast.classList.remove('hidden');
             toast.classList.add('flex');
